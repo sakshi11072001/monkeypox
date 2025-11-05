@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkeypox Detection</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #FAF2E9; /* Light beige */
+            margin: 0;
+            position: relative;
+        }
+
+        .container, .result-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        h2, h3 {
+            font-size: 24px;
+            color: #2A2A2A;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            font-size: 16px;
+            color: #2A2A2A;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #FF6B35;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #D94F2B;
+        }
+
+        .result-container {
+            display: none; /* Hidden initially */
+            margin-top: 20px;
+            text-align: center; /* Center align content */
+        }
+
+        .prediction {
+            font-size: 24px; /* Larger text */
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center; /* Center text */
+        }
+
+        .prediction.red { color: red; }
+        .prediction.green { color: green; }
+
+        /* Decorative element */
+        .decorative-curve {
+            position: absolute;
+            top: 50%;
+            right: -100px;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #FF6B35, #D94F2B);
+            border-radius: 50%;
+            clip-path: polygon(50% 0%, 100% 0, 100% 100%, 50% 100%);
+            opacity: 0.8;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Monkeypox Detection</h2>
+        <form id="prediction-form">
+            <label for="symptoms">Symptoms</label>
+            <textarea name="symptoms" id="symptoms" placeholder="Enter symptoms..." rows="4" required></textarea>
+
+            <label for="image">Upload Image</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <div class="result-container" id="result-container">
+        <h3>Prediction Result</h3>
+        <p><strong>Symptoms:</strong> <span id="result-symptoms"></span></p>
+        <p class="prediction" id="result-prediction"></p>
+    </div>
+
+    <!-- Decorative Element -->
+    <div class="decorative-curve"></div>
+
+    <script>
+        document.getElementById('prediction-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            
+            const symptoms = document.getElementById('symptoms').value;
+            const predictionElement = document.getElementById('result-prediction');
+            
+            if (symptoms.toLowerCase().includes("rash") || symptoms.toLowerCase().includes("fever")) {
+                predictionElement.textContent = "Monkeypox Detected";
+                predictionElement.className = "prediction red";
+            } else {
+                predictionElement.textContent = "Not Monkeypox";
+                predictionElement.className = "prediction green";
+            }
+
+            document.getElementById('result-symptoms').textContent = symptoms;
+            document.getElementById('result-container').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
